@@ -1,7 +1,7 @@
 import { 
-    auth, database, storage, ref, push, serverTimestamp,
+    auth, database, storage, ref, set, push, serverTimestamp,
     storageRef, uploadBytesResumable, getDownloadURL,
-    onAuthStateChanged 
+    onAuthStateChanged, signOut 
 } from './firebase-config.js';
 
 // عناصر DOM
@@ -24,6 +24,7 @@ onAuthStateChanged(auth, (user) => {
                 window.location.href = 'index.html';
             }).catch((error) => {
                 console.error('Error signing out:', error);
+                showMessage('حدث خطأ أثناء تسجيل الخروج', 'error');
             });
         });
     } else {
@@ -36,6 +37,18 @@ onAuthStateChanged(auth, (user) => {
 adImage.addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (file) {
+        // التحقق من نوع الملف
+        if (!file.type.match('image.*')) {
+            showMessage('يرجى اختيار ملف صورة فقط', 'error');
+            return;
+        }
+        
+        // التحقق من حجم الملف (5MB كحد أقصى)
+        if (file.size > 5 * 1024 * 1024) {
+            showMessage('حجم الصورة يجب أن يكون أقل من 5MB', 'error');
+            return;
+        }
+        
         const reader = new FileReader();
         reader.onload = (e) => {
             imagePreview.innerHTML = `<img src="${e.target.result}" alt="معاينة الصورة">`;
@@ -72,6 +85,12 @@ createAdForm.addEventListener('submit', async (e) => {
     const location = document.getElementById('ad-location').value;
     const imageFile = adImage.files[0];
     
+    // التحقق من الحقول المطلوبة
+    if (!title || !description || !price || !type || !location) {
+        showMessage('يرجى ملء جميع الحقول المطلوبة', 'error');
+        return;
+    }
+    
     // تعطيل الزر أثناء التحميل
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري النشر...';
@@ -81,7 +100,15 @@ createAdForm.addEventListener('submit', async (e) => {
         
         // إذا تم تحميل صورة، قم برفعها إلى Firebase Storage
         if (imageFile) {
-            imageUrl = await uploadImage(imageFile);
+            try {
+                imageUrl = await uploadImage(imageFile);
+            } catch (error) {
+                console.error('Error uploading image:', error);
+                showMessage('حدث خطأ أثناء رفع الصورة. يرجى المحاولة مرة أخرى.', 'error');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-plus-circle"></i> نشر الإعلان';
+                return;
+            }
         }
         
         // حفظ بيانات الإعلان في قاعدة البيانات
@@ -94,7 +121,8 @@ createAdForm.addEventListener('submit', async (e) => {
             location: location,
             imageUrl: imageUrl,
             userId: user.uid,
-            createdAt: serverTimestamp()
+            createdAt: serverTimestamp(),
+            status: "active"
         });
         
         showMessage('تم نشر إعلانك بنجاح!', 'success');
@@ -109,8 +137,6 @@ createAdForm.addEventListener('submit', async (e) => {
     } catch (error) {
         console.error('Error creating ad:', error);
         showMessage('حدث خطأ أثناء نشر الإعلان. يرجى المحاولة مرة أخرى.', 'error');
-    } finally {
-        // إعادة تمكين الزر
         submitBtn.disabled = false;
         submitBtn.innerHTML = '<i class="fas fa-plus-circle"></i> نشر الإعلان';
     }
@@ -119,7 +145,8 @@ createAdForm.addEventListener('submit', async (e) => {
 // رفع الصورة إلى Firebase Storage
 async function uploadImage(file) {
     return new Promise((resolve, reject) => {
-        const storageReference = storageRef(storage, 'products/' + Date.now() + '_' + file.name);
+        const fileExtension = file.name.split('.').pop();
+        const storageReference = storageRef(storage, 'products/' + Date.now() + '.' + fileExtension);
         const uploadTask = uploadBytesResumable(storageReference, file);
         
         uploadTask.on('state_changed',
@@ -127,6 +154,7 @@ async function uploadImage(file) {
                 // تتبع التقدم
                 const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
                 console.log('Upload is ' + progress + '% done');
+                submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> جاري الرفع... ${Math.round(progress)}%`;
             },
             (error) => {
                 // معالجة الأخطاء
@@ -149,4 +177,10 @@ async function uploadImage(file) {
 function showMessage(message, type) {
     formMessage.textContent = message;
     formMessage.className = 'form-message ' + type;
-}
+    
+    // إخفاء الرسالة بعد 5 ثوان
+    setTimeout(() => {
+        formMessage.className = 'form-message';
+        formMessage.textContent = '';
+    }, 5000);
+                     }
