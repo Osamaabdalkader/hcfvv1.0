@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء إعلان - منصة التسويق</title>
+    <link rel="stylesheet" href="create-ad.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <h1><i class="fas fa-store"></i> منصة التسويق</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                        <li><a href="create-ad.html" class="active"><i class="fas fa-plus-circle"></i> إنشاء إعلان</a></li>
+                        <li><a href="login.html" id="auth-link"><i class="fas fa-user"></i> تسجيل الدخول</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main class="create-ad-container">
+            <h2><i class="fas fa-plus-circle"></i> إنشاء إعلان جديد</h2>
+            
+            <form id="create-ad-form">
+                <div class="form-group">
+                    <label for="ad-title"><i class="fas fa-heading"></i> عنوان الإعلان</label>
+                    <input type="text" id="ad-title" required placeholder="أدخل عنواناً واضحاً وجذاباً">
+                </div>
+                
+                <div class="form-group">
+                    <label for="ad-description"><i class="fas fa-align-left"></i> وصف المنتج</label>
+                    <textarea id="ad-description" rows="5" required placeholder="صف منتجك بالتفصيل..."></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ad-price"><i class="fas fa-tag"></i> السعر (ريال سعودي)</label>
+                        <input type="number" id="ad-price" min="0" required placeholder="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ad-type"><i class="fas fa-tags"></i> النوع</label>
+                        <select id="ad-type" required>
+                            <option value="">اختر نوع المنتج</option>
+                            <option value="electronics">إلكترونيات</option>
+                            <option value="furniture">أثاث</option>
+                            <option value="clothing">ملابس</option>
+                            <option value="cars">سيارات</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="ad-location"><i class="fas fa-map-marker-alt"></i> الموقع</label>
+                    <input type="text" id="ad-location" required placeholder="أدخل موقعك">
+                </div>
+                
+                <div class="form-group">
+                    <label for="ad-image"><i class="fas fa-image"></i> صورة المنتج</label>
+                    <input type="file" id="ad-image" accept="image/*">
+                    <div class="image-preview" id="image-preview">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>سيظهر معاينة الصورة هنا</p>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submit-btn">
+                    <i class="fas fa-plus-circle"></i> نشر الإعلان
+                </button>
+            </form>
+            
+            <div id="form-message" class="form-message"></div>
+        </main>
+    </div>
+
+    <script type="module" src="create-ad.js"></script>
+</body>
+</html>

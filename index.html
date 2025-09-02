@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التسويق - الرئيسية</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-store"></i> منصة التسويق</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="create-ad.html"><i class="fas fa-plus-circle"></i> إنشاء إعلان</a></li>
+                    <li><a href="login.html" id="auth-link"><i class="fas fa-user"></i> تسجيل الدخول</a></li>
+                    <li><a href="#support"><i class="fas fa-headset"></i> الدعم</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Search and Filters -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="ابحث عن منتج...">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="filters">
+                <select id="type-filter">
+                    <option value="">جميع الأنواع</option>
+                    <option value="electronics">إلكترونيات</option>
+                    <option value="furniture">أثاث</option>
+                    <option value="clothing">ملابس</option>
+                    <option value="cars">سيارات</option>
+                </select>
+                <select id="location-filter">
+                    <option value="">جميع المواقع</option>
+                    <option value="riyadh">الرياض</option>
+                    <option value="jeddah">جدة</option>
+                    <option value="dammam">الدمام</option>
+                </select>
+                <select id="price-filter">
+                    <option value="">جميع الأسعار</option>
+                    <option value="0-100">أقل من 100 ريال</option>
+                    <option value="100-500">100 - 500 ريال</option>
+                    <option value="500-1000">500 - 1000 ريال</option>
+                    <option value="1000+">أكثر من 1000 ريال</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <main class="container">
+        <h2>أحدث المنتجات</h2>
+        <div class="products-grid" id="products-container">
+            <!-- سيتم ملء هذا القسم بالمنتجات من Firebase -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2023 منصة التسويق. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

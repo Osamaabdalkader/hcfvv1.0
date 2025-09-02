@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - منصة التسويق</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1><i class="fas fa-store"></i> منصة التسويق</h1>
+                <p>مرحباً بك مرة أخرى</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="tab-btn active" id="login-tab">تسجيل الدخول</button>
+                <button class="tab-btn" id="signup-tab">إنشاء حساب</button>
+            </div>
+            
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password"><i class="fas fa-lock"></i> كلمة المرور</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                
+                <button type="submit" class="auth-btn">تسجيل الدخول</button>
+                
+                <div class="auth-links">
+                    <a href="index.html">العودة إلى الرئيسية</a>
+                </div>
+            </form>
+            
+            <form id="signup-form" class="auth-form">
+                <div class="form-group">
+                    <label for="signup-name"><i class="fas fa-user"></i> الاسم الكامل</label>
+                    <input type="text" id="signup-name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-phone"><i class="fas fa-phone"></i> رقم الهاتف</label>
+                    <input type="tel" id="signup-phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-location"><i class="fas fa-map-marker-alt"></i> الموقع</label>
+                    <input type="text" id="signup-location" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-password"><i class="fas fa-lock"></i> كلمة المرور</label>
+                    <input type="password" id="signup-password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-confirm-password"><i class="fas fa-lock"></i> تأكيد كلمة المرور</label>
+                    <input type="password" id="signup-confirm-password" required>
+                </div>
+                
+                <button type="submit" class="auth-btn">إنشاء حساب</button>
+                
+                <div class="auth-links">
+                    <a href="index.html">العودة إلى الرئيسية</a>
+                </div>
+            </form>
+            
+            <div id="auth-message" class="auth-message"></div>
+        </div>
+    </div>
+
+    <script type="module" src="login.js"></script>
+</body>
+</html>
